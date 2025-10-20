@@ -44,13 +44,9 @@ class SpaceRegister:
         Raises:
             RegistryError: If no registered Space has the name passed.
         """
-        try:
-            del self._register[name]
-        except KeyError:
-            raise RegistryError(
-                "Cannot remove space {name} because "
-                "it does not exist".format(name=name)
-            )
+        if name not in self._register:
+            raise RegistryError(f"No registered Space has the name '{name}'")
+        del self._register[name]
 
     def remove_all_spaces(self):
         """Remove all Spaces from register."""
