@@ -5,7 +5,7 @@ from jupyter_spaces.errors import RegistryError
 
 
 class SpaceRegister:
-    __slots__ = ["_register"]
+    __slots__ = ['_register']
 
     def __init__(self):
         """Instantiate SpaceRegister."""
@@ -31,9 +31,12 @@ class SpaceRegister:
         Returns:
             Space: Space.
         """
-        if name not in self._register:
-            self._register[name] = Space(name=name, outer_space=outer_space)
-        return self._register[name]
+        if name in self._register:
+            return self._register[name]
+        else:
+            space = Space(name, outer_space)
+            self._register[name] = space
+            return space
 
     def remove_space(self, name):
         """Remove Space from register.
@@ -44,13 +47,9 @@ class SpaceRegister:
         Raises:
             RegistryError: If no registered Space has the name passed.
         """
-        try:
-            del self._register[name]
-        except KeyError:
-            raise RegistryError(
-                "Cannot remove space {name} because "
-                "it does not exist".format(name=name)
-            )
+        if name not in self._register:
+            raise RegistryError(f"No registered Space has the name '{name}'")
+        del self._register[name]
 
     def remove_all_spaces(self):
         """Remove all Spaces from register."""
