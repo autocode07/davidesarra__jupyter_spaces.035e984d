@@ -107,8 +107,6 @@ class Space:
         tree = ast.parse(source=source)
 
         interactive_tree = ast.Interactive(body=tree.body)
-        if sys.version_info > (3, 8):
-            interactive_tree.type_ignores = tree.type_ignores
 
         compiled_interactive_tree = compile(
             source=interactive_tree, filename="<string>", mode="single"
