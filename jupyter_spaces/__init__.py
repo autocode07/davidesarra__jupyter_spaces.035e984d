@@ -18,7 +18,7 @@ def get_spaces():
         dict: Mapping of spaces with keys being space names and values being
             space namespaces.
     """
-    return MappingProxyType(_space_register.register)
+    return MappingProxyType(_space_register.spaces)
 
 
 def load_ipython_extension(ipython):
