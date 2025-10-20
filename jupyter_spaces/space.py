@@ -137,4 +137,5 @@ class ExecutionNamespace(dict):
         self.local_references[key] = value
 
     def __delitem__(self, key):
-        del self.local_references[key]
+        """TODO: Implement this function"""
+        pass
